@@ -4,6 +4,7 @@ import ColorLists from './component/ColorLists';
 import Values from 'values.js';
 import { useState } from 'react';
 import { toast, ToastContainer } from 'react-toastify';
+import SingleColor from './component/SingleColor';
 
 interface IColor {
   hex: string;
@@ -13,8 +14,8 @@ interface IColor {
 }
 
 export default function Home() {
-  const [colors, setColors] = useState<IColor[]>(new Values('#f15025').all(10)); // initial color shades
-
+   const [colors, setColors] = useState<IColor[]>(new Values('#f15025').all(10));
+  const [currentColor, setCurrentColor] = useState<string>('#f15025'); // Add this state
   // ✅ Accept new color from form
   const addColor = (color: string) => {
     try {
@@ -29,12 +30,24 @@ export default function Home() {
       }
     }
   };
-
+  const handleColorSelect = (hexColor: string) => {
+    setCurrentColor(`#${hexColor}`);
+  };
   return (
-    <div className="p-6">
-      <Form addColor={addColor} />
-      <ColorLists colors={colors} />
-      <ToastContainer position="top-right" />
-    </div>
+ // In your Home component's return statement, if you're mapping directly:
+<div className="p-6">
+  <Form addColor={addColor} currentColor={currentColor} setCurrentColor={setCurrentColor} />
+  <div className="colors">
+    {colors.map((color, index) => (
+      <SingleColor
+        key={index} 
+        index={index} 
+        color={color} 
+        onColorSelect={handleColorSelect}
+      />
+    ))}
+  </div>
+  <ToastContainer position="top-center" />
+</div>
   );
 }

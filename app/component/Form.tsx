@@ -1,16 +1,17 @@
 'use client';
-import React, { useState } from 'react';
+import React from 'react';
 
 interface IAddColor {
   addColor: (color: string) => void; // function takes a color string and returns void
+  currentColor:string;
+ setCurrentColor: (color: string) => void; 
 }
 
-const Form: React.FC<IAddColor> = ({ addColor }) => {
-  const [color, setColor] = useState<string>(''); // base color as string
+const Form: React.FC<IAddColor> = ({ addColor,currentColor,setCurrentColor }) => {
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    addColor(color);
+    addColor(currentColor);
   };
 
   return (
@@ -19,16 +20,16 @@ const Form: React.FC<IAddColor> = ({ addColor }) => {
       <form className='color-form' onSubmit={handleSubmit}>
         <input
           type='color'
-          value={color}
-          onChange={(e) => setColor(e.target.value)}
+          value={currentColor}
+          onChange={(e) => setCurrentColor(e.target.value)}
         />
         <input
           type='text'
-          value={color}
-          onChange={(e) => setColor(e.target.value)}
+          value={currentColor}
+          onChange={(e) => setCurrentColor(e.target.value)}
           placeholder='#f15025'
         />
-        <button className='btn' type='submit' style={{ background: color }}>
+        <button className='btn' type='submit' style={{ background: currentColor }}>
           submit
         </button>
       </form>

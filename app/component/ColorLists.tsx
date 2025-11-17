@@ -13,13 +13,14 @@ export interface IColor {
 // Type for the component props
 interface IColorList {
   colors: IColor[];
+    onColorSelect: (hexColor: string) => void;
 }
 
-const ColorList: React.FC<IColorList> = ({ colors }) => {
+const ColorList: React.FC<IColorList> = ({ colors, onColorSelect  }) => {
   return (
     <div className=" colors mt-8">
       {colors.map((color, index) => (
-        <SingleColor key={nanoid()} color={color} index={index} />
+        <SingleColor key={nanoid()} color={color} index={index}        onColorSelect={onColorSelect}/>
       ))}
     </div>
   );

@@ -4,15 +4,17 @@ import { IColor } from './ColorLists';
 interface ISingleColorProps {
   index: number;
   color: IColor;
+    onColorSelect: (hexColor: string) => void;
 }
 
-const SingleColor: React.FC<ISingleColorProps> = ({ index, color }) => {
+const SingleColor: React.FC<ISingleColorProps> = ({ index, color,onColorSelect }) => {
   const { hex, weight } = color;
 
   const saveToClipboard = async () => {
     if (navigator.clipboard) {
       try {
         await navigator.clipboard.writeText(`#${hex}`);
+         onColorSelect(hex);
         toast.success('Color copied to clipboard');
       } catch (error) {
         if (error instanceof Error) {
